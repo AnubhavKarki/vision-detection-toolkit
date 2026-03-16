@@ -1,3 +1,9 @@
+"""
+Draw bounding boxes and labels on images.
+
+Supports XYXY format (absolute coordinates) as produced by post_process_object_detection.
+"""
+
 from __future__ import annotations
 
 from typing import Iterable, Sequence
@@ -13,7 +19,9 @@ def draw_boxes_on_image(
     width: int = 3,
 ) -> Image.Image:
     """
-    Draws bounding boxes and optional labels on a PIL image.
+    Draw bounding boxes and optional labels on a PIL image.
+
+    Boxes must be in XYXY format (x1, y1, x2, y2) in absolute pixel coordinates.
     """
     output = image.copy()
     draw = ImageDraw.Draw(output)

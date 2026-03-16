@@ -5,10 +5,9 @@ from typing import Sequence
 
 import torch
 
-from ..bbox.box_convert import box_convert
+from bbox.box_convert import box_convert
 from .label_processing import box_indices_from_flat_indices, labels_from_flat_indices
 from .score_filtering import sigmoid_topk_scores, softmax_topk_scores
-from .thresholding import filter_by_threshold
 
 
 @dataclass
@@ -76,7 +75,7 @@ def post_process_object_detection(
         batch_scores = top_scores[batch_idx]
         batch_indices = top_indices[batch_idx]
 
-        keep_mask = filter_by_threshold(batch_scores, threshold)
+        keep_mask = batch_scores > threshold
         filtered_scores = batch_scores[keep_mask]
 
         if filtered_scores.numel() == 0:

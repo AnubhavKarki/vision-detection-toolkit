@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-detection-toolkit"
+version = "0.1.0"
+description = "Reusable object detection utilities derived from EcoVision"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bbox*", "postprocessing*", "visualization*"]
+
+[tool.setuptools]
+py-modules = ["vision_detection_utils"]

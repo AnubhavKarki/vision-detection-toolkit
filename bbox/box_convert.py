@@ -5,7 +5,7 @@ from typing import Union
 import numpy as np
 import torch
 
-from .bbox_validation import validate_bbox_format, validate_boxes_shape
+from .bbox_formats import validate_bbox_format, validate_boxes_shape
 
 
 ArrayLike = Union[list, np.ndarray, torch.Tensor]
