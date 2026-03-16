@@ -1,0 +1,1 @@
+SUPPORTED_BBOX_FORMATS = {"xywh", "xyxy", "cxcywh"}
